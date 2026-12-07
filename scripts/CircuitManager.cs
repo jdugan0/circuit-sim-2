@@ -73,6 +73,10 @@ public partial class CircuitManager : Node2D
         {
             PlaceComponent(inductor, delta);
         }
+        if (Input.IsActionJustPressed("delete"))
+        {
+            DeleteAtMouse(delta);
+        }
         QueueRedraw();
         Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
         if (Input.IsActionJustPressed("wire"))
@@ -291,6 +295,77 @@ public partial class CircuitManager : Node2D
         {
             pins.Add(pin.Cell, pin);
         }
+        RecomputeDSU(delta);
+    }
+
+    public void DeleteAtMouse(double delta)
+    {
+        Vector2 mousePos = GetGlobalMousePosition();
+        Vector2I cell = PositionToCell(mousePos);
+
+        if (occupied.TryGetValue(cell, out Component body))
+        {
+            RemoveComponent(body, delta);
+            return;
+        }
+
+        Wire hitWire = WireAt(mousePos);
+        if (hitWire != null)
+        {
+            RemoveWire(hitWire, delta);
+            return;
+        }
+
+        if (pins.TryGetValue(cell, out Pin pin) && pin.parent != null)
+        {
+            RemoveComponent(pin.parent, delta);
+        }
+    }
+
+    private Wire WireAt(Vector2 worldPos)
+    {
+        float threshold = gridSize * 0.3f;
+        Wire best = null;
+        float bestDist = threshold;
+        foreach (Wire w in wires)
+        {
+            Vector2 a = CellToPosition(w.Start);
+            Vector2 b = CellToPosition(w.End);
+            Vector2 closest = Geometry2D.GetClosestPointToSegment(worldPos, a, b);
+            float dist = worldPos.DistanceTo(closest);
+            if (dist <= bestDist)
+            {
+                bestDist = dist;
+                best = w;
+            }
+        }
+        return best;
+    }
+
+    public void RemoveComponent(Component c, double delta)
+    {
+        components.Remove(c);
+        foreach (Pin pin in c.pins)
+        {
+            Vector2I pinCell = pin.Cell;
+            if (pins.TryGetValue(pinCell, out Pin existing) && existing == pin)
+            {
+                pins.Remove(pinCell);
+            }
+        }
+        Vector2I bodyCell = PositionToCell(c.GlobalPosition);
+        if (occupied.TryGetValue(bodyCell, out Component existingComp) && existingComp == c)
+        {
+            occupied.Remove(bodyCell);
+        }
+        c.QueueFree();
+        RecomputeDSU(delta);
+    }
+
+    public void RemoveWire(Wire w, double delta)
+    {
+        wires.Remove(w);
+        w.QueueFree();
         RecomputeDSU(delta);
     }
 
