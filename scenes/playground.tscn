@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bm0cbk6hla6cg" path="res://prefabs/Components/Resistor.tscn" id="4_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://iq36c27tnf6p" path="res://prefabs/Components/Battery.tscn" id="5_o6wi6"]
 [ext_resource type="PackedScene" uid="uid://b8xk3n2qrvm4d" path="res://prefabs/Components/Capacitor.tscn" id="6_cap01"]
-[ext_resource type="PackedScene" uid="uid://dq7wn5tzcx1ka" path="res://prefabs/Components/Inductor.tscn" id="7_ind01"]
+[ext_resource type="PackedScene" uid="uid://dq7wn5t0cx1ka" path="res://prefabs/Components/Inductor.tscn" id="7_ind01"]
 
 [node name="Playground" type="Node2D" unique_id=262439809]
 script = ExtResource("1_hddm4")
