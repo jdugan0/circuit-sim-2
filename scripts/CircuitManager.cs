@@ -50,6 +50,8 @@ public partial class CircuitManager : Node2D
     [Export]
     public PackedScene inductor;
 
+    private bool MouseInView() => GetViewportRect().HasPoint(GetViewport().GetMousePosition());
+
     public override void _Ready()
     {
         instance = this;
@@ -57,29 +59,33 @@ public partial class CircuitManager : Node2D
 
     public override void _Process(double delta)
     {
-        if (Input.IsActionJustPressed("R"))
-        {
-            PlaceComponent(resistor, delta);
-        }
-        if (Input.IsActionJustPressed("B"))
-        {
-            PlaceComponent(battery, delta);
-        }
-        if (Input.IsActionJustPressed("C"))
-        {
-            PlaceComponent(capacitor, delta);
-        }
-        if (Input.IsActionJustPressed("L"))
-        {
-            PlaceComponent(inductor, delta);
-        }
-        if (Input.IsActionJustPressed("delete"))
-        {
-            DeleteAtMouse(delta);
-        }
         QueueRedraw();
+        if (MouseInView())
+        {
+            if (Input.IsActionJustPressed("R"))
+            {
+                PlaceComponent(resistor, delta);
+            }
+            if (Input.IsActionJustPressed("B"))
+            {
+                PlaceComponent(battery, delta);
+            }
+            if (Input.IsActionJustPressed("C"))
+            {
+                PlaceComponent(capacitor, delta);
+            }
+            if (Input.IsActionJustPressed("L"))
+            {
+                PlaceComponent(inductor, delta);
+            }
+            if (Input.IsActionJustPressed("delete"))
+            {
+                DeleteAtMouse(delta);
+            }
+        }
+
         Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
-        if (Input.IsActionJustPressed("wire"))
+        if (MouseInView() && Input.IsActionJustPressed("wire"))
         {
             if (!occupied.ContainsKey(mouseCell))
             {
@@ -89,7 +95,8 @@ public partial class CircuitManager : Node2D
         if (Input.IsActionJustReleased("wire"))
         {
             if (
-                wireStart.HasValue
+                MouseInView()
+                && wireStart.HasValue
                 && wireStart != mouseCell
                 && nodes.Find(wireStart.Value) != nodes.Find(mouseCell)
             )
@@ -282,15 +289,21 @@ public partial class CircuitManager : Node2D
     public void PlaceComponent(PackedScene p, double delta)
     {
         Vector2I cell = PositionToCell(GetGlobalMousePosition());
-        if (occupied.ContainsKey(cell))
-        {
-            return;
-        }
         Component c = p.Instantiate<Component>();
+        foreach (var item in c.occupiedCells)
+        {
+            if (occupied.ContainsKey(item + cell))
+            {
+                return;
+            }
+        }
         components.Add(c);
         c.GlobalPosition = CellToPosition(cell);
         AddChild(c);
-        occupied.Add(cell, c);
+        foreach (var item in c.occupiedCells)
+        {
+            occupied.Add(item + cell, c);
+        }
         foreach (Pin pin in c.pins)
         {
             pins.Add(pin.Cell, pin);

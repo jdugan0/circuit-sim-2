@@ -10,6 +10,9 @@ public partial class Component : Node2D
     [Export]
     public Godot.Collections.Array<Vector2I> pinResources;
 
+    [Export]
+    public Godot.Collections.Array<Vector2I> occupiedCells;
+
     public List<Pin> pins = new List<Pin>();
 
     [Export]
