@@ -21,3 +21,14 @@ capacitor = ExtResource("6_cap01")
 inductor = ExtResource("7_ind01")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1020536751]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1007093435]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2130809630]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22701901, 0.39916903, 0.2730273, 1)
