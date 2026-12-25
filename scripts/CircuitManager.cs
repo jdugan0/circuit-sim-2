@@ -58,6 +58,18 @@ public partial class CircuitManager : Node2D
             DeleteAtMouse(delta);
         }
 
+        if (heldComponent != null)
+        {
+            if (Input.IsActionJustPressed("rotate_cw"))
+            {
+                heldComponent.RotateSteps(1);
+            }
+            if (Input.IsActionJustPressed("rotate_ccw"))
+            {
+                heldComponent.RotateSteps(-1);
+            }
+        }
+
         if (Input.IsActionJustReleased("click") && heldComponent != null)
         {
             PlaceComponent(heldComponent, delta);
@@ -284,9 +296,9 @@ public partial class CircuitManager : Node2D
             return;
         }
         Vector2I cell = PositionToCell(GetGlobalMousePosition());
-        foreach (var item in c.occupiedCells)
+        foreach (Vector2I occupiedCell in c.CellsAt(cell))
         {
-            if (!CellInView(cell + item) || occupied.ContainsKey(cell + item))
+            if (!CellInView(occupiedCell) || occupied.ContainsKey(occupiedCell))
             {
                 c.QueueFree();
                 return;
@@ -294,9 +306,9 @@ public partial class CircuitManager : Node2D
         }
         components.Add(c);
         c.GlobalPosition = CellToPosition(cell);
-        foreach (var item in c.occupiedCells)
+        foreach (Vector2I occupiedCell in c.CellsAt(cell))
         {
-            occupied.Add(item + cell, c);
+            occupied.Add(occupiedCell, c);
         }
         foreach (Pin pin in c.pins)
         {
@@ -368,9 +380,9 @@ public partial class CircuitManager : Node2D
             }
         }
         Vector2I bodyCell = PositionToCell(c.GlobalPosition);
-        foreach (var item in c.occupiedCells)
+        foreach (Vector2I occupiedCell in c.CellsAt(bodyCell))
         {
-            occupied.Remove(bodyCell + item);
+            occupied.Remove(occupiedCell);
         }
         RecomputeDSU(delta);
     }
