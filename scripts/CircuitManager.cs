@@ -71,6 +71,12 @@ public partial class CircuitManager : Node2D
             {
                 wireStart = mouseCell;
             }
+            else
+            {
+                Component toMove = occupied[mouseCell];
+                RemoveComponentNoFree(toMove, delta);
+                heldComponent = toMove;
+            }
         }
         if (Input.IsActionJustReleased("click") && heldComponent == null)
         {
@@ -346,6 +352,12 @@ public partial class CircuitManager : Node2D
 
     public void RemoveComponent(Component c, double delta)
     {
+        RemoveComponentNoFree(c, delta);
+        c.QueueFree();
+    }
+
+    public void RemoveComponentNoFree(Component c, double delta)
+    {
         components.Remove(c);
         foreach (Pin pin in c.pins)
         {
@@ -360,8 +372,6 @@ public partial class CircuitManager : Node2D
         {
             occupied.Remove(bodyCell + item);
         }
-
-        c.QueueFree();
         RecomputeDSU(delta);
     }
 
