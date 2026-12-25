@@ -52,6 +52,9 @@ public partial class CircuitManager : Node2D
 
     private bool MouseInView() => GetViewportRect().HasPoint(GetViewport().GetMousePosition());
 
+    private bool CellInView(Vector2I cell) =>
+        GetViewportRect().HasPoint(GetCanvasTransform() * CellToPosition(cell));
+
     public override void _Ready()
     {
         instance = this;
@@ -60,28 +63,25 @@ public partial class CircuitManager : Node2D
     public override void _Process(double delta)
     {
         QueueRedraw();
-        if (MouseInView())
+        if (Input.IsActionJustPressed("R"))
         {
-            if (Input.IsActionJustPressed("R"))
-            {
-                PlaceComponent(resistor, delta);
-            }
-            if (Input.IsActionJustPressed("B"))
-            {
-                PlaceComponent(battery, delta);
-            }
-            if (Input.IsActionJustPressed("C"))
-            {
-                PlaceComponent(capacitor, delta);
-            }
-            if (Input.IsActionJustPressed("L"))
-            {
-                PlaceComponent(inductor, delta);
-            }
-            if (Input.IsActionJustPressed("delete"))
-            {
-                DeleteAtMouse(delta);
-            }
+            PlaceComponent(resistor, delta);
+        }
+        if (Input.IsActionJustPressed("B"))
+        {
+            PlaceComponent(battery, delta);
+        }
+        if (Input.IsActionJustPressed("C"))
+        {
+            PlaceComponent(capacitor, delta);
+        }
+        if (Input.IsActionJustPressed("L"))
+        {
+            PlaceComponent(inductor, delta);
+        }
+        if (Input.IsActionJustPressed("delete"))
+        {
+            DeleteAtMouse(delta);
         }
 
         Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
@@ -292,8 +292,9 @@ public partial class CircuitManager : Node2D
         Component c = p.Instantiate<Component>();
         foreach (var item in c.occupiedCells)
         {
-            if (occupied.ContainsKey(item + cell))
+            if (!CellInView(cell + item) || occupied.ContainsKey(cell + item))
             {
+                c.QueueFree();
                 return;
             }
         }
@@ -367,10 +368,11 @@ public partial class CircuitManager : Node2D
             }
         }
         Vector2I bodyCell = PositionToCell(c.GlobalPosition);
-        if (occupied.TryGetValue(bodyCell, out Component existingComp) && existingComp == c)
+        foreach (var item in c.occupiedCells)
         {
-            occupied.Remove(bodyCell);
+            occupied.Remove(bodyCell + item);
         }
+
         c.QueueFree();
         RecomputeDSU(delta);
     }
