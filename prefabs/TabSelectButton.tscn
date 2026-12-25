@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bv4mo2yv68jx1"]
+
+[ext_resource type="Script" uid="uid://btyggfpo805v7" path="res://scripts/TabConstructor.cs" id="1_w02v5"]
+[ext_resource type="PackedScene" uid="uid://68nimryfrsde" path="res://prefabs/DragAndDropButton.tscn" id="2_moj3v"]
+
+[node name="TabSelectButton" type="Button" unique_id=1733431018]
+mouse_behavior_recursive = 2
+theme_override_font_sizes/font_size = 39
+text = "TEST"
+script = ExtResource("1_w02v5")
+buttonPrefab = ExtResource("2_moj3v")

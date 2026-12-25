@@ -182,7 +182,7 @@ public partial class CircuitManager : Node2D
         {
             var island = IslandFor(IslandKey(comp.pins[0].Cell));
             island.Comps.Add(comp);
-            if (comp.computer.IsVSource)
+            if (comp.layout.computer.IsVSource)
                 island.VSourceCount++;
         }
         foreach (var island in islands.Values)
@@ -197,7 +197,7 @@ public partial class CircuitManager : Node2D
                 int vSourceIndex = 0;
                 foreach (var comp in island.Comps)
                 {
-                    comp.computer.Stamp(
+                    comp.layout.computer.Stamp(
                         A,
                         b,
                         island.Index,
@@ -210,7 +210,7 @@ public partial class CircuitManager : Node2D
                         delta,
                         stage
                     );
-                    if (comp.computer.IsVSource)
+                    if (comp.layout.computer.IsVSource)
                         vSourceIndex++;
                 }
 
@@ -227,7 +227,7 @@ public partial class CircuitManager : Node2D
                 int vs = 0;
                 foreach (var comp in island.Comps)
                 {
-                    (stage == 0 ? ref comp.Ig : ref comp.I) = comp.computer.ComputeCurrent(
+                    (stage == 0 ? ref comp.Ig : ref comp.I) = comp.layout.computer.ComputeCurrent(
                         x,
                         comp.pins,
                         nodes,
@@ -238,12 +238,12 @@ public partial class CircuitManager : Node2D
                         delta,
                         stage
                     );
-                    (stage == 0 ? ref comp.Vg : ref comp.V) = comp.computer.ComputeVoltage(
+                    (stage == 0 ? ref comp.Vg : ref comp.V) = comp.layout.computer.ComputeVoltage(
                         comp.pins,
                         nodes,
                         nodeVoltages
                     );
-                    if (comp.computer.IsVSource)
+                    if (comp.layout.computer.IsVSource)
                         vs++;
                 }
             }

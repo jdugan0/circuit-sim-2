@@ -1,14 +1,82 @@
 [gd_scene format=3 uid="uid://nk4y2pde7vq1"]
 
 [ext_resource type="PackedScene" uid="uid://bqion4jvessdr" path="res://scenes/playground.tscn" id="1_4ij56"]
-[ext_resource type="PackedScene" uid="uid://68nimryfrsde" path="res://prefabs/DragAndDropButton.tscn" id="2_5602k"]
-[ext_resource type="PackedScene" uid="uid://bm0cbk6hla6cg" path="res://prefabs/Components/Resistor.tscn" id="3_ri8fd"]
-[ext_resource type="Script" uid="uid://bp7mly0xhdu84" path="res://scripts/Components/ResistorComponent.cs" id="4_7rqw5"]
+[ext_resource type="PackedScene" uid="uid://bv4mo2yv68jx1" path="res://prefabs/TabSelectButton.tscn" id="2_5602k"]
+[ext_resource type="Script" uid="uid://b85p1tpc35683" path="res://scripts/ComponentLayout.cs" id="3_ri8fd"]
+[ext_resource type="Script" uid="uid://crungwx32pvjf" path="res://scripts/Components/VoltageSourceComponent.cs" id="4_7rqw5"]
+[ext_resource type="Script" uid="uid://bp7mly0xhdu84" path="res://scripts/Components/ResistorComponent.cs" id="5_8j27g"]
 
-[sub_resource type="Resource" id="Resource_5602k"]
+[sub_resource type="Resource" id="Resource_7rqw5"]
 script = ExtResource("4_7rqw5")
-R = 1.0
+V = 1.0
+metadata/_custom_type_script = "uid://crungwx32pvjf"
+
+[sub_resource type="Resource" id="Resource_62t5l"]
+script = ExtResource("3_ri8fd")
+pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+computer = SubResource("Resource_7rqw5")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
+[sub_resource type="Resource" id="Resource_8j27g"]
+script = ExtResource("4_7rqw5")
+V = 6.0
+metadata/_custom_type_script = "uid://crungwx32pvjf"
+
+[sub_resource type="Resource" id="Resource_nhn77"]
+script = ExtResource("3_ri8fd")
+pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+computer = SubResource("Resource_8j27g")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
+[sub_resource type="Resource" id="Resource_hjm4f"]
+script = ExtResource("4_7rqw5")
+V = 12.0
+metadata/_custom_type_script = "uid://crungwx32pvjf"
+
+[sub_resource type="Resource" id="Resource_lt4x5"]
+script = ExtResource("3_ri8fd")
+pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+computer = SubResource("Resource_hjm4f")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
+[sub_resource type="Resource" id="Resource_iaqss"]
+script = ExtResource("4_7rqw5")
+V = 50.0
+metadata/_custom_type_script = "uid://crungwx32pvjf"
+
+[sub_resource type="Resource" id="Resource_ki38m"]
+script = ExtResource("3_ri8fd")
+pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+computer = SubResource("Resource_iaqss")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
+[sub_resource type="Resource" id="Resource_0vkxu"]
+script = ExtResource("5_8j27g")
+R = 10.0
 metadata/_custom_type_script = "uid://bp7mly0xhdu84"
+
+[sub_resource type="Resource" id="Resource_x07u5"]
+script = ExtResource("3_ri8fd")
+pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+computer = SubResource("Resource_0vkxu")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
+[sub_resource type="Resource" id="Resource_3uevq"]
+script = ExtResource("5_8j27g")
+R = 100.0
+metadata/_custom_type_script = "uid://bp7mly0xhdu84"
+
+[sub_resource type="Resource" id="Resource_dcuxg"]
+script = ExtResource("3_ri8fd")
+pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+computer = SubResource("Resource_3uevq")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
 
 [node name="Workbench" type="Control" unique_id=1832849593]
 layout_mode = 3
@@ -40,11 +108,33 @@ render_target_update_mode = 4
 [node name="Playground" parent="ComponentWindow/SubViewport" unique_id=262439809 instance=ExtResource("1_4ij56")]
 gridSize = 25.0
 
-[node name="DragAndDropButton" parent="." unique_id=1255133665 instance=ExtResource("2_5602k")]
-layout_mode = 0
-offset_left = 46.0
-offset_top = 55.0
-offset_right = 442.0
-offset_bottom = 183.0
-scene = ExtResource("3_ri8fd")
-computer = SubResource("Resource_5602k")
+[node name="TabSelect" type="VBoxContainer" parent="." unique_id=943743537]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 192.0
+grow_vertical = 2
+
+[node name="TabSelectButton" parent="TabSelect" unique_id=1733431018 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
+layout_mode = 2
+text = "BATTERY"
+components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_62t5l"), SubResource("Resource_nhn77"), SubResource("Resource_lt4x5"), SubResource("Resource_ki38m")])
+target = NodePath("../../Drawer")
+
+[node name="TabSelectButton2" parent="TabSelect" unique_id=700695401 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
+layout_mode = 2
+text = "RESISTOR"
+components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_x07u5"), SubResource("Resource_dcuxg")])
+target = NodePath("../../Drawer")
+openOnStart = true
+
+[node name="Drawer" type="VBoxContainer" parent="." unique_id=6896798]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 230.77
+offset_right = 454.0
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+theme_override_constants/separation = 90

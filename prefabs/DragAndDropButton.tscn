@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://68nimryfrsde"]
 
 [ext_resource type="Script" uid="uid://g5act3x6hxta" path="res://scripts/DragAndDropButton.cs" id="1_gi452"]
+[ext_resource type="PackedScene" uid="uid://md71ukm0qmjy" path="res://prefabs/Component.tscn" id="2_pr75i"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7l7je"]
 
@@ -22,3 +23,4 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_brd5l")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_cuphn")
 action_mode = 0
 script = ExtResource("1_gi452")
+componentPrefab = ExtResource("2_pr75i")

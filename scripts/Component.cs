@@ -7,16 +7,10 @@ public partial class Component : Node2D
     [Export]
     PackedScene pin;
 
-    [Export]
-    public Godot.Collections.Array<Vector2I> pinResources;
-
-    [Export]
-    public Godot.Collections.Array<Vector2I> occupiedCells;
-
     public List<Pin> pins = new List<Pin>();
 
     [Export]
-    public ComponentComputer computer;
+    public ComponentLayout layout;
 
     public double I = 0;
 
@@ -30,7 +24,7 @@ public partial class Component : Node2D
 
     public override void _Ready()
     {
-        foreach (Vector2I p in pinResources)
+        foreach (Vector2I p in layout.pinPositions)
         {
             Pin pObj = pin.Instantiate<Pin>();
             pObj.parent = this;
@@ -48,7 +42,7 @@ public partial class Component : Node2D
 
     public IEnumerable<Vector2I> CellsAt(Vector2I center)
     {
-        foreach (Vector2I cell in occupiedCells)
+        foreach (Vector2I cell in layout.occupiedCells)
         {
             yield return center + RotateCell(cell);
         }
@@ -65,7 +59,7 @@ public partial class Component : Node2D
 
     public override void _Process(double delta)
     {
-        if (computer is CapacitorComponent)
+        if (layout.computer is CapacitorComponent)
         {
             GD.Print($"V:{V}, I:{I}");
         }
