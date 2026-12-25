@@ -3,8 +3,11 @@ using Godot;
 
 public partial class Wire : Node2D
 {
-    public Vector2I Start;
-    public Vector2I End;
+    public Vector2 Start;
+    public Vector2 End;
+
+    public Vector2I StartCell => CircuitManager.instance.PositionToCell(Start);
+    public Vector2I EndCell => CircuitManager.instance.PositionToCell(End);
 
     [Export]
     private float width = 5;
@@ -19,11 +22,6 @@ public partial class Wire : Node2D
 
     public override void _Draw()
     {
-        DrawLine(
-            CircuitManager.instance.CellToPosition(Start),
-            CircuitManager.instance.CellToPosition(End),
-            color,
-            width
-        );
+        DrawLine(Start, End, color, width);
     }
 }

@@ -35,10 +35,10 @@ public partial class CircuitManager : Node2D
 
     private Dictionary<Vector2I, double> nodeVoltages = new();
 
-    private Vector2I? wireStart;
     public static CircuitManager instance;
 
-    public Component heldComponent;
+    public Component heldComponent = null;
+    Wire heldWire = null;
 
     private bool MouseInView() => GetViewportRect().HasPoint(GetViewport().GetMousePosition());
 
@@ -81,7 +81,9 @@ public partial class CircuitManager : Node2D
         {
             if (!occupied.ContainsKey(mouseCell))
             {
-                wireStart = mouseCell;
+                heldWire = wire.Instantiate<Wire>();
+                heldWire.Start = CellToPosition(mouseCell);
+                AddChild(heldWire);
             }
             else
             {
@@ -90,23 +92,31 @@ public partial class CircuitManager : Node2D
                 heldComponent = toMove;
             }
         }
+        if (Input.IsActionPressed("click") && heldWire != null)
+        {
+            heldWire.End = heldWire.GetGlobalMousePosition();
+            heldWire.QueueRedraw();
+        }
         if (Input.IsActionJustReleased("click") && heldComponent == null)
         {
             if (
                 MouseInView()
-                && wireStart.HasValue
-                && wireStart != mouseCell
-                && nodes.Find(wireStart.Value) != nodes.Find(mouseCell)
+                && heldWire != null
+                && heldWire.StartCell != mouseCell
+                && nodes.Find(heldWire.StartCell) != nodes.Find(mouseCell)
             )
             {
-                Wire n = wire.Instantiate<Wire>();
-                n.Start = wireStart.Value;
-                n.End = mouseCell;
-                wires.Add(n);
-                AddChild(n);
+                heldWire.End = CellToPosition(mouseCell);
+                heldWire.QueueRedraw();
+                wires.Add(heldWire);
                 RecomputeDSU(delta);
+                heldWire = null;
             }
-            wireStart = null;
+            else if (heldWire != null)
+            {
+                heldWire.QueueFree();
+                heldWire = null;
+            }
         }
     }
 
@@ -236,13 +246,13 @@ public partial class CircuitManager : Node2D
         nodes.Clear();
         foreach (Wire w in wires)
         {
-            Vector2I d = w.End - w.Start;
+            Vector2I d = w.EndCell - w.StartCell;
             if (d.X == 0 || d.Y == 0)
             {
                 Vector2I step = new(Math.Sign(d.X), Math.Sign(d.Y));
-                Vector2I cur = w.Start;
+                Vector2I cur = w.StartCell;
                 Vector2I prev = cur;
-                while (prev != w.End)
+                while (prev != w.EndCell)
                 {
                     Vector2I next = prev + step;
                     if (pins.ContainsKey(next))
@@ -253,7 +263,7 @@ public partial class CircuitManager : Node2D
                     prev = next;
                 }
             }
-            nodes.Union(w.Start, w.End);
+            nodes.Union(w.StartCell, w.EndCell);
         }
         foreach (Wire w in wires)
         foreach (Component comp in components)
@@ -349,8 +359,8 @@ public partial class CircuitManager : Node2D
         float bestDist = threshold;
         foreach (Wire w in wires)
         {
-            Vector2 a = CellToPosition(w.Start);
-            Vector2 b = CellToPosition(w.End);
+            Vector2 a = CellToPosition(w.StartCell);
+            Vector2 b = CellToPosition(w.EndCell);
             Vector2 closest = Geometry2D.GetClosestPointToSegment(worldPos, a, b);
             float dist = worldPos.DistanceTo(closest);
             if (dist <= bestDist)
