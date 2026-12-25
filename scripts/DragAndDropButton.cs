@@ -11,10 +11,14 @@ public partial class DragAndDropButton : Button
     public override void _Ready()
     {
         Pressed += OnPressed;
+
+        Rect2 bounds = layout.GetBounds(CircuitManager.instance.gridSize);
+        CustomMinimumSize = bounds.Size;
+        SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
+
         Component c = componentPrefab.Instantiate<Component>();
         c.layout = layout;
-        c.GlobalPosition = GlobalPosition;
-        // c.ZIndex = -1;
+        c.Position = -bounds.Position;
         AddChild(c);
     }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Godot;
 
 [GlobalClass]
@@ -15,4 +16,14 @@ public partial class ComponentLayout : Resource
 
     [Export]
     public ComponentComputer computer;
+
+    public Rect2 GetBounds(float gridSize)
+    {
+        Rect2I cells = occupiedCells
+            .Concat(pinPositions)
+            .Select(cell => new Rect2I(cell, Vector2I.One))
+            .Aggregate((a, b) => a.Merge(b));
+        Vector2 topLeft = cells.Position - new Vector2(0.5f, 0.5f);
+        return new Rect2(topLeft * gridSize, (Vector2)cells.Size * gridSize);
+    }
 }
