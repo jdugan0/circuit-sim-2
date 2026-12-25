@@ -30,4 +30,4 @@ size = Vector2i(800, 640)
 render_target_update_mode = 4
 
 [node name="Playground" parent="ComponentWindow/SubViewport" unique_id=262439809 instance=ExtResource("1_4ij56")]
-gridSize = 26.406
+gridSize = 25.0
