@@ -77,7 +77,29 @@ public partial class CircuitManager : Node2D
         }
 
         Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
-        if (MouseInView() && Input.IsActionJustPressed("click"))
+        if (
+            MouseInView()
+            && Input.IsActionJustPressed("click")
+            && WireAt(GetGlobalMousePosition()) != null
+        )
+        {
+            Wire w = WireAt(GetGlobalMousePosition());
+            if (
+                w.Start.DistanceSquaredTo(GetGlobalMousePosition())
+                < w.End.DistanceSquaredTo(GetGlobalMousePosition())
+            )
+            {
+                Vector2 temp = w.End;
+                w.End = w.Start;
+                w.Start = temp;
+                heldWire = w;
+            }
+        }
+        if (
+            MouseInView()
+            && Input.IsActionJustPressed("click")
+            && WireAt(GetGlobalMousePosition()) == null
+        )
         {
             if (!occupied.ContainsKey(mouseCell))
             {
