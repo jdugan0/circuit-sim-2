@@ -38,17 +38,7 @@ public partial class CircuitManager : Node2D
     private Vector2I? wireStart;
     public static CircuitManager instance;
 
-    [Export]
-    public PackedScene resistor;
-
-    [Export]
-    public PackedScene battery;
-
-    [Export]
-    public PackedScene capacitor;
-
-    [Export]
-    public PackedScene inductor;
+    public Component heldComponent;
 
     private bool MouseInView() => GetViewportRect().HasPoint(GetViewport().GetMousePosition());
 
@@ -63,36 +53,26 @@ public partial class CircuitManager : Node2D
     public override void _Process(double delta)
     {
         QueueRedraw();
-        if (Input.IsActionJustPressed("R"))
-        {
-            PlaceComponent(resistor, delta);
-        }
-        if (Input.IsActionJustPressed("B"))
-        {
-            PlaceComponent(battery, delta);
-        }
-        if (Input.IsActionJustPressed("C"))
-        {
-            PlaceComponent(capacitor, delta);
-        }
-        if (Input.IsActionJustPressed("L"))
-        {
-            PlaceComponent(inductor, delta);
-        }
         if (Input.IsActionJustPressed("delete"))
         {
             DeleteAtMouse(delta);
         }
 
+        if (Input.IsActionJustReleased("click") && heldComponent != null)
+        {
+            PlaceComponent(heldComponent, delta);
+            heldComponent = null;
+        }
+
         Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
-        if (MouseInView() && Input.IsActionJustPressed("wire"))
+        if (MouseInView() && Input.IsActionJustPressed("click"))
         {
             if (!occupied.ContainsKey(mouseCell))
             {
                 wireStart = mouseCell;
             }
         }
-        if (Input.IsActionJustReleased("wire"))
+        if (Input.IsActionJustReleased("click") && heldComponent == null)
         {
             if (
                 MouseInView()
@@ -226,6 +206,10 @@ public partial class CircuitManager : Node2D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (heldComponent != null)
+        {
+            heldComponent.GlobalPosition = heldComponent.GetGlobalMousePosition();
+        }
         Solve(delta);
     }
 
@@ -286,10 +270,14 @@ public partial class CircuitManager : Node2D
         return new Vector2(g.X - 0.5f, g.Y - 0.5f) * gridSize + origin;
     }
 
-    public void PlaceComponent(PackedScene p, double delta)
+    public void PlaceComponent(Component c, double delta)
     {
+        if (!MouseInView())
+        {
+            c.QueueFree();
+            return;
+        }
         Vector2I cell = PositionToCell(GetGlobalMousePosition());
-        Component c = p.Instantiate<Component>();
         foreach (var item in c.occupiedCells)
         {
             if (!CellInView(cell + item) || occupied.ContainsKey(cell + item))
@@ -300,7 +288,6 @@ public partial class CircuitManager : Node2D
         }
         components.Add(c);
         c.GlobalPosition = CellToPosition(cell);
-        AddChild(c);
         foreach (var item in c.occupiedCells)
         {
             occupied.Add(item + cell, c);
@@ -309,6 +296,7 @@ public partial class CircuitManager : Node2D
         {
             pins.Add(pin.Cell, pin);
         }
+        c.Reparent(this, true);
         RecomputeDSU(delta);
     }
 

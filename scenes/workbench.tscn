@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://nk4y2pde7vq1"]
 
 [ext_resource type="PackedScene" uid="uid://bqion4jvessdr" path="res://scenes/playground.tscn" id="1_4ij56"]
+[ext_resource type="PackedScene" uid="uid://68nimryfrsde" path="res://prefabs/DragAndDropButton.tscn" id="2_5602k"]
+[ext_resource type="PackedScene" uid="uid://bm0cbk6hla6cg" path="res://prefabs/Components/Resistor.tscn" id="3_ri8fd"]
+[ext_resource type="Script" uid="uid://bp7mly0xhdu84" path="res://scripts/Components/ResistorComponent.cs" id="4_7rqw5"]
+
+[sub_resource type="Resource" id="Resource_5602k"]
+script = ExtResource("4_7rqw5")
+R = 1.0
+metadata/_custom_type_script = "uid://bp7mly0xhdu84"
 
 [node name="Workbench" type="Control" unique_id=1832849593]
 layout_mode = 3
@@ -31,3 +39,12 @@ render_target_update_mode = 4
 
 [node name="Playground" parent="ComponentWindow/SubViewport" unique_id=262439809 instance=ExtResource("1_4ij56")]
 gridSize = 25.0
+
+[node name="DragAndDropButton" parent="." unique_id=1255133665 instance=ExtResource("2_5602k")]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 55.0
+offset_right = 442.0
+offset_bottom = 183.0
+scene = ExtResource("3_ri8fd")
+computer = SubResource("Resource_5602k")

@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b8xk3n2qrvm4d" path="res://prefabs/Components/Capacitor.tscn" id="6_cap01"]
 [ext_resource type="PackedScene" uid="uid://dq7wn5t0cx1ka" path="res://prefabs/Components/Inductor.tscn" id="7_ind01"]
 
-[node name="Playground" type="Node2D" unique_id=262439809]
+[node name="Playground" type="Node2D" unique_id=262439809 groups=["manager"]]
 script = ExtResource("1_hddm4")
 gridSize = 50.0
 gridColor = Color(0.49570423, 0.38142622, 0.8218632, 1)

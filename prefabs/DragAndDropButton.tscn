@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://68nimryfrsde"]
+
+[ext_resource type="Script" uid="uid://g5act3x6hxta" path="res://scripts/DragAndDropButton.cs" id="1_gi452"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7l7je"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gi452"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pr75i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_brd5l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cuphn"]
+
+[node name="DragAndDropButton" type="Button" unique_id=1255133665]
+offset_right = 66.0
+offset_bottom = 22.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7l7je")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gi452")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pr75i")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_brd5l")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cuphn")
+action_mode = 0
+script = ExtResource("1_gi452")
