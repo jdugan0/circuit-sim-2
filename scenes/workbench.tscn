@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://crungwx32pvjf"
 [sub_resource type="Resource" id="Resource_62t5l"]
 script = ExtResource("3_ri8fd")
 pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
-occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
 computer = SubResource("Resource_7rqw5")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
@@ -26,7 +26,7 @@ metadata/_custom_type_script = "uid://crungwx32pvjf"
 [sub_resource type="Resource" id="Resource_nhn77"]
 script = ExtResource("3_ri8fd")
 pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
-occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
 computer = SubResource("Resource_8j27g")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
@@ -38,7 +38,7 @@ metadata/_custom_type_script = "uid://crungwx32pvjf"
 [sub_resource type="Resource" id="Resource_lt4x5"]
 script = ExtResource("3_ri8fd")
 pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
-occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
 computer = SubResource("Resource_hjm4f")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
@@ -50,7 +50,7 @@ metadata/_custom_type_script = "uid://crungwx32pvjf"
 [sub_resource type="Resource" id="Resource_ki38m"]
 script = ExtResource("3_ri8fd")
 pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
-occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
 computer = SubResource("Resource_iaqss")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
@@ -62,7 +62,7 @@ metadata/_custom_type_script = "uid://bp7mly0xhdu84"
 [sub_resource type="Resource" id="Resource_x07u5"]
 script = ExtResource("3_ri8fd")
 pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
-occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
 computer = SubResource("Resource_0vkxu")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
@@ -74,7 +74,7 @@ metadata/_custom_type_script = "uid://bp7mly0xhdu84"
 [sub_resource type="Resource" id="Resource_dcuxg"]
 script = ExtResource("3_ri8fd")
 pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
-occupiedCells = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
 computer = SubResource("Resource_3uevq")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
