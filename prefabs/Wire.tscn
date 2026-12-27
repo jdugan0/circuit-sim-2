@@ -4,4 +4,5 @@
 
 [node name="Wire" type="Node2D" unique_id=1434701278]
 script = ExtResource("1_cq3tt")
+width = 8.0
 color = Color(0.85882354, 0, 0, 1)

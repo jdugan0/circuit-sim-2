@@ -91,8 +91,8 @@ public partial class CircuitManager : Node2D
                 Vector2 temp = w.End;
                 w.End = w.Start;
                 w.Start = temp;
-                heldWire = w;
             }
+            heldWire = w;
         }
         if (
             MouseInView()
@@ -119,13 +119,13 @@ public partial class CircuitManager : Node2D
             heldWire.End = heldWire.GetGlobalMousePosition();
             heldWire.QueueRedraw();
         }
-        if (Input.IsActionJustReleased("click") && heldComponent == null)
+        if (Input.IsActionJustReleased("click") && heldComponent == null && heldWire != null)
         {
             if (
                 MouseInView()
-                && heldWire != null
                 && heldWire.StartCell != mouseCell
-                && nodes.Find(heldWire.StartCell) != nodes.Find(mouseCell)
+                // && nodes.Find(heldWire.StartCell) != nodes.Find(mouseCell)
+                && !occupied.ContainsKey(heldWire.EndCell)
             )
             {
                 heldWire.End = CellToPosition(mouseCell);
@@ -134,7 +134,7 @@ public partial class CircuitManager : Node2D
                 RecomputeDSU(delta);
                 heldWire = null;
             }
-            else if (heldWire != null)
+            else
             {
                 heldWire.QueueFree();
                 heldWire = null;
