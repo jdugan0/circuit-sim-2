@@ -330,24 +330,40 @@ public partial class CircuitManager : Node2D
         Vector2I cell = PositionToCell(GetGlobalMousePosition());
         foreach (Vector2I occupiedCell in c.CellsAt(cell, c.layout.pinPositions))
         {
-            if (
-                !CellInView(occupiedCell)
-                || occupied.ContainsKey(occupiedCell)
-                || pins.ContainsKey(occupiedCell)
-            )
+            if (!CellInView(occupiedCell))
             {
+                c.QueueFree();
+                return;
+            }
+            if (occupied.ContainsKey(occupiedCell) || pins.ContainsKey(occupiedCell))
+            {
+                if (c.lastCell.HasValue)
+                {
+                    c.GlobalPosition = CellToPosition(c.lastCell.Value);
+                    c.Reparent(this, true);
+                    RecomputeDSU(delta);
+                    return;
+                }
                 c.QueueFree();
                 return;
             }
         }
         foreach (Vector2I occupiedCell in c.CellsAt(cell, c.layout.occupiedCells))
         {
-            if (
-                !CellInView(occupiedCell)
-                || occupied.ContainsKey(occupiedCell)
-                || pins.ContainsKey(occupiedCell)
-            )
+            if (!CellInView(occupiedCell))
             {
+                c.QueueFree();
+                return;
+            }
+            if (occupied.ContainsKey(occupiedCell) || pins.ContainsKey(occupiedCell))
+            {
+                if (c.lastCell.HasValue)
+                {
+                    c.GlobalPosition = CellToPosition(c.lastCell.Value);
+                    c.Reparent(this, true);
+                    RecomputeDSU(delta);
+                    return;
+                }
                 c.QueueFree();
                 return;
             }
@@ -362,6 +378,7 @@ public partial class CircuitManager : Node2D
         {
             pins.Add(pin.Cell, pin);
         }
+        c.lastCell = cell;
         c.Reparent(this, true);
         RecomputeDSU(delta);
     }

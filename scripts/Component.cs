@@ -19,6 +19,7 @@ public partial class Component : Node2D
     // Values at intermediate timestep gamma.
     public double Vg = 0;
     public double Ig = 0;
+    public Vector2I? lastCell = null;
 
     private int rotationSteps;
 
