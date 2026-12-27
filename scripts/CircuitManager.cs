@@ -110,7 +110,7 @@ public partial class CircuitManager : Node2D
             {
                 Component toMove = occupied[mouseCell];
                 toMove.Reparent(GetTree().Root);
-                RemoveComponentNoFree(toMove, delta);
+                RemoveComponentNoFree(toMove);
                 heldComponent = toMove;
             }
         }
@@ -131,7 +131,7 @@ public partial class CircuitManager : Node2D
                 heldWire.End = CellToPosition(mouseCell);
                 heldWire.QueueRedraw();
                 wires.Add(heldWire);
-                RecomputeDSU(delta);
+                RecomputeDSU();
                 heldWire = null;
             }
             else
@@ -263,35 +263,12 @@ public partial class CircuitManager : Node2D
         Solve(delta);
     }
 
-    public void RecomputeDSU(double delta)
+    public void RecomputeDSU()
     {
         nodes.Clear();
         foreach (Wire w in wires)
         {
-            Vector2I d = w.EndCell - w.StartCell;
-            if (d.X == 0 || d.Y == 0)
-            {
-                Vector2I step = new(Math.Sign(d.X), Math.Sign(d.Y));
-                Vector2I cur = w.StartCell;
-                Vector2I prev = cur;
-                while (prev != w.EndCell)
-                {
-                    Vector2I next = prev + step;
-                    if (pins.ContainsKey(next))
-                    {
-                        nodes.Union(cur, next);
-                        cur = next;
-                    }
-                    prev = next;
-                }
-            }
             nodes.Union(w.StartCell, w.EndCell);
-        }
-        foreach (Wire w in wires)
-        foreach (Component comp in components)
-        {
-            var c0 = comp.pins[0].Cell;
-            var c1 = comp.pins[1].Cell;
         }
         connected.Clear();
         foreach (Component comp in components)
@@ -306,7 +283,6 @@ public partial class CircuitManager : Node2D
                 }
             }
         }
-        // Solve(delta);
     }
 
     public Vector2I PositionToCell(Vector2 worldPosition)
@@ -341,7 +317,7 @@ public partial class CircuitManager : Node2D
                 {
                     c.GlobalPosition = CellToPosition(c.lastCell.Value);
                     c.Reparent(this, true);
-                    RecomputeDSU(delta);
+                    RecomputeDSU();
                     return;
                 }
                 c.QueueFree();
@@ -361,7 +337,7 @@ public partial class CircuitManager : Node2D
                 {
                     c.GlobalPosition = CellToPosition(c.lastCell.Value);
                     c.Reparent(this, true);
-                    RecomputeDSU(delta);
+                    RecomputeDSU();
                     return;
                 }
                 c.QueueFree();
@@ -380,7 +356,7 @@ public partial class CircuitManager : Node2D
         }
         c.lastCell = cell;
         c.Reparent(this, true);
-        RecomputeDSU(delta);
+        RecomputeDSU();
     }
 
     public void DeleteAtMouse(double delta)
@@ -390,20 +366,20 @@ public partial class CircuitManager : Node2D
 
         if (occupied.TryGetValue(cell, out Component body))
         {
-            RemoveComponent(body, delta);
+            RemoveComponent(body);
             return;
         }
 
         Wire hitWire = WireAt(mousePos);
         if (hitWire != null)
         {
-            RemoveWire(hitWire, delta);
+            RemoveWire(hitWire);
             return;
         }
 
         if (pins.TryGetValue(cell, out Pin pin) && pin.parent != null)
         {
-            RemoveComponent(pin.parent, delta);
+            RemoveComponent(pin.parent);
         }
     }
 
@@ -427,13 +403,13 @@ public partial class CircuitManager : Node2D
         return best;
     }
 
-    public void RemoveComponent(Component c, double delta)
+    public void RemoveComponent(Component c)
     {
-        RemoveComponentNoFree(c, delta);
+        RemoveComponentNoFree(c);
         c.QueueFree();
     }
 
-    public void RemoveComponentNoFree(Component c, double delta)
+    public void RemoveComponentNoFree(Component c)
     {
         components.Remove(c);
         foreach (Pin pin in c.pins)
@@ -449,14 +425,14 @@ public partial class CircuitManager : Node2D
         {
             occupied.Remove(occupiedCell);
         }
-        RecomputeDSU(delta);
+        RecomputeDSU();
     }
 
-    public void RemoveWire(Wire w, double delta)
+    public void RemoveWire(Wire w)
     {
         wires.Remove(w);
         w.QueueFree();
-        RecomputeDSU(delta);
+        RecomputeDSU();
     }
 
     public override void _Draw()
