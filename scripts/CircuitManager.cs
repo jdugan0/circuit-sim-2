@@ -143,8 +143,32 @@ public partial class CircuitManager : Node2D
         heldWire.End = CellToPosition(PositionToCell(GetGlobalMousePosition()));
         heldWire.QueueRedraw();
         wires.Add(heldWire);
+        SplitAtPins(heldWire);
         RecomputeDSU();
         heldWire = null;
+    }
+
+    private void SplitAtPins(Wire segment)
+    {
+        Vector2I endCell = segment.EndCell;
+        Vector2I span = endCell - segment.StartCell;
+        if (span.X != 0 && span.Y != 0)
+            return;
+
+        Vector2I step = span.Sign();
+        for (Vector2I cell = segment.StartCell + step; cell != endCell; cell += step)
+        {
+            if (!pins.ContainsKey(cell))
+                continue;
+
+            Wire remainder = wire.Instantiate<Wire>();
+            remainder.Start = CellToPosition(cell);
+            remainder.End = segment.End;
+            segment.End = remainder.Start;
+            AddChild(remainder);
+            wires.Add(remainder);
+            segment = remainder;
+        }
     }
 
     private class Island
