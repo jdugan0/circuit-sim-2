@@ -40,9 +40,9 @@ public partial class Component : Node2D
         RotationDegrees = rotationSteps * 90;
     }
 
-    public IEnumerable<Vector2I> CellsAt(Vector2I center)
+    public IEnumerable<Vector2I> CellsAt(Vector2I center, Godot.Collections.Array<Vector2I> L)
     {
-        foreach (Vector2I cell in layout.occupiedCells)
+        foreach (Vector2I cell in L)
         {
             yield return center + RotateCell(cell);
         }

@@ -52,6 +52,7 @@ public partial class CircuitManager : Node2D
 
     public override void _Process(double delta)
     {
+        Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
         QueueRedraw();
         if (Input.IsActionJustPressed("delete"))
         {
@@ -75,8 +76,6 @@ public partial class CircuitManager : Node2D
             PlaceComponent(heldComponent, delta);
             heldComponent = null;
         }
-
-        Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
         if (
             MouseInView()
             && Input.IsActionJustPressed("click")
@@ -110,6 +109,7 @@ public partial class CircuitManager : Node2D
             else
             {
                 Component toMove = occupied[mouseCell];
+                toMove.Reparent(GetTree().Root);
                 RemoveComponentNoFree(toMove, delta);
                 heldComponent = toMove;
             }
@@ -328,9 +328,25 @@ public partial class CircuitManager : Node2D
             return;
         }
         Vector2I cell = PositionToCell(GetGlobalMousePosition());
-        foreach (Vector2I occupiedCell in c.CellsAt(cell))
+        foreach (Vector2I occupiedCell in c.CellsAt(cell, c.layout.pinPositions))
         {
-            if (!CellInView(occupiedCell) || occupied.ContainsKey(occupiedCell))
+            if (
+                !CellInView(occupiedCell)
+                || occupied.ContainsKey(occupiedCell)
+                || pins.ContainsKey(occupiedCell)
+            )
+            {
+                c.QueueFree();
+                return;
+            }
+        }
+        foreach (Vector2I occupiedCell in c.CellsAt(cell, c.layout.occupiedCells))
+        {
+            if (
+                !CellInView(occupiedCell)
+                || occupied.ContainsKey(occupiedCell)
+                || pins.ContainsKey(occupiedCell)
+            )
             {
                 c.QueueFree();
                 return;
@@ -338,7 +354,7 @@ public partial class CircuitManager : Node2D
         }
         components.Add(c);
         c.GlobalPosition = CellToPosition(cell);
-        foreach (Vector2I occupiedCell in c.CellsAt(cell))
+        foreach (Vector2I occupiedCell in c.CellsAt(cell, c.layout.occupiedCells))
         {
             occupied.Add(occupiedCell, c);
         }
@@ -412,7 +428,7 @@ public partial class CircuitManager : Node2D
             }
         }
         Vector2I bodyCell = PositionToCell(c.GlobalPosition);
-        foreach (Vector2I occupiedCell in c.CellsAt(bodyCell))
+        foreach (Vector2I occupiedCell in c.CellsAt(bodyCell, c.layout.occupiedCells))
         {
             occupied.Remove(occupiedCell);
         }
