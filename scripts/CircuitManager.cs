@@ -128,11 +128,7 @@ public partial class CircuitManager : Node2D
                 && !occupied.ContainsKey(heldWire.EndCell)
             )
             {
-                heldWire.End = CellToPosition(mouseCell);
-                heldWire.QueueRedraw();
-                wires.Add(heldWire);
-                RecomputeDSU();
-                heldWire = null;
+                AddWire();
             }
             else
             {
@@ -140,6 +136,15 @@ public partial class CircuitManager : Node2D
                 heldWire = null;
             }
         }
+    }
+
+    public void AddWire()
+    {
+        heldWire.End = CellToPosition(PositionToCell(GetGlobalMousePosition()));
+        heldWire.QueueRedraw();
+        wires.Add(heldWire);
+        RecomputeDSU();
+        heldWire = null;
     }
 
     private class Island
