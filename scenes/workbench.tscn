@@ -131,12 +131,12 @@ grow_vertical = 2
 
 [node name="TabSelectBattery" parent="TabSelect" unique_id=1733431018 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
 layout_mode = 2
-components = [SubResource("Resource_62t5l"), SubResource("Resource_nhn77"), SubResource("Resource_lt4x5"), SubResource("Resource_ki38m")]
+components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_62t5l"), SubResource("Resource_nhn77"), SubResource("Resource_lt4x5"), SubResource("Resource_ki38m")])
 target = NodePath("../../Drawer")
 
 [node name="TabSelectResistor" parent="TabSelect" unique_id=700695401 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
 layout_mode = 2
-components = [SubResource("Resource_x07u5"), SubResource("Resource_dcuxg")]
+components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_x07u5"), SubResource("Resource_dcuxg")])
 target = NodePath("../../Drawer")
 openOnStart = true
 
@@ -168,7 +168,8 @@ size = Vector2i(800, 640)
 render_target_update_mode = 4
 
 [node name="Playground" parent="ComponentWindow/SubViewport" unique_id=262439809 instance=ExtResource("1_4ij56")]
-gridSize = 31.0
+gridSize = 25.0
+gridColor = Color(0.21845749, 0.3354591, 0.1992819, 1)
 
 [node name="Drawer" type="VBoxContainer" parent="." unique_id=6896798]
 layout_mode = 1
@@ -209,6 +210,7 @@ layout_mode = 2
 texture_normal = SubResource("AtlasTexture_nhn77")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1232788189]
+visible = false
 layout_mode = 0
 offset_left = 32.0
 offset_top = 37.0
