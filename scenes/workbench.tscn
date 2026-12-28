@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bp7mly0xhdu84" path="res://scripts/Components/ResistorComponent.cs" id="5_8j27g"]
 [ext_resource type="Texture2D" uid="uid://cvf3l8oj0skkc" path="res://art/ui/filingdrawer.png" id="7_iaqss"]
 [ext_resource type="Texture2D" uid="uid://c3xjby4dxelug" path="res://art/ui/uicons_main.png" id="8_iaqss"]
+[ext_resource type="Theme" uid="uid://0jf8p2hwe7j7" path="res://art/themes/DrawerUI.tres" id="9_62t5l"]
 
 [sub_resource type="Resource" id="Resource_7rqw5"]
 script = ExtResource("4_7rqw5")
@@ -206,3 +207,13 @@ texture_normal = SubResource("AtlasTexture_62t5l")
 [node name="undo" type="TextureButton" parent="classicUI/undoredo" unique_id=1048811506]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_nhn77")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1232788189]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 37.0
+offset_right = 349.0
+offset_bottom = 101.0
+theme = ExtResource("9_62t5l")
+text = "Current Sources"
+vertical_alignment = 1
