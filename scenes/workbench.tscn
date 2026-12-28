@@ -181,10 +181,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -144.0
-offset_top = -485.0
-offset_right = 656.0
-offset_bottom = 155.0
+offset_left = -167.0
+offset_top = -508.0
+offset_right = 633.0
+offset_bottom = 132.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -208,10 +208,10 @@ grow_vertical = 2
 
 [node name="Toolbar" type="GridContainer" parent="." unique_id=240817117]
 layout_mode = 0
-offset_left = 1696.0
-offset_top = 18.0
-offset_right = 1896.0
-offset_bottom = 658.0
+offset_left = 1672.0
+offset_top = 32.0
+offset_right = 1872.0
+offset_bottom = 563.0
 theme = ExtResource("8_62t5l")
 columns = 2
 
@@ -248,5 +248,6 @@ layout_mode = 2
 texture_normal = SubResource("AtlasTexture_dcuxg")
 
 [node name="swap" type="TextureButton" parent="Toolbar" unique_id=401668615]
+visible = false
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_o5yvt")
