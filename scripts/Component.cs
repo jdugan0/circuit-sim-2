@@ -23,6 +23,9 @@ public partial class Component : Node2D
 
     private int rotationSteps;
 
+    public Area2D col = null;
+    public Sprite2D sprite = null;
+
     public override void _Ready()
     {
         foreach (Vector2I p in layout.pinPositions)
@@ -32,6 +35,28 @@ public partial class Component : Node2D
             AddChild(pObj);
             pObj.Position = (Vector2)p * CircuitManager.instance.gridSize;
             pins.Add(pObj);
+        }
+        if (sprite != null)
+        {
+            sprite = new Sprite2D();
+            sprite.Texture = layout.sprite;
+            AddChild(sprite);
+        }
+        if (col != null)
+        {
+            Area2D col = new Area2D();
+            CollisionPolygon2D polygon2D = new CollisionPolygon2D();
+            polygon2D.Polygon = layout.col;
+            col.AddChild(polygon2D);
+            AddChild(col);
+            col.MouseEntered += () =>
+            {
+                CircuitManager.instance.mouseOverComponent = this;
+            };
+            col.MouseExited += () =>
+            {
+                CircuitManager.instance.mouseOverComponent = null;
+            };
         }
     }
 

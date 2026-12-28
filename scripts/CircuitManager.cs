@@ -40,6 +40,8 @@ public partial class CircuitManager : Node2D
     public Component heldComponent = null;
     Wire heldWire = null;
 
+    public Component mouseOverComponent = null;
+
     private bool MouseInView() => GetViewportRect().HasPoint(GetViewport().GetMousePosition());
 
     private bool CellInView(Vector2I cell) =>
@@ -100,6 +102,13 @@ public partial class CircuitManager : Node2D
             && WireAt(GetGlobalMousePosition()) == null
         )
         {
+            if (mouseOverComponent != null)
+            {
+                Component toMove = mouseOverComponent;
+                toMove.Reparent(GetTree().Root);
+                RemoveComponentNoFree(toMove);
+                heldComponent = toMove;
+            }
             if (!occupied.ContainsKey(mouseCell))
             {
                 heldWire = wire.Instantiate<Wire>();

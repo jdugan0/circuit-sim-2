@@ -12,7 +12,10 @@ public partial class ComponentLayout : Resource
     public Godot.Collections.Array<Vector2I> occupiedCells;
 
     [Export]
-    public Texture2D sprite;
+    public Texture2D sprite = null;
+
+    [Export]
+    public Vector2[] col = null;
 
     [Export]
     public ComponentComputer computer;

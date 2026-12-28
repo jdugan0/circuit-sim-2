@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using Godot;
 
-public partial class TabConstructor : Button
+public partial class TabConstructor : TextureButton
 {
     [Export]
     PackedScene buttonPrefab;
