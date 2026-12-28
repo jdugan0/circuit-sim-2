@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://crungwx32pvjf" path="res://scripts/Components/VoltageSourceComponent.cs" id="4_7rqw5"]
 [ext_resource type="Script" uid="uid://bp7mly0xhdu84" path="res://scripts/Components/ResistorComponent.cs" id="5_8j27g"]
 [ext_resource type="Texture2D" uid="uid://cvf3l8oj0skkc" path="res://art/ui/filingdrawer.png" id="7_iaqss"]
+[ext_resource type="Theme" uid="uid://0jf8p2hwe7j7" path="res://art/themes/circuitarea.tres" id="8_62t5l"]
 [ext_resource type="Texture2D" uid="uid://c3xjby4dxelug" path="res://art/ui/uicons_main.png" id="8_iaqss"]
-[ext_resource type="Theme" uid="uid://0jf8p2hwe7j7" path="res://art/themes/DrawerUI.tres" id="9_62t5l"]
 
 [sub_resource type="Resource" id="Resource_7rqw5"]
 script = ExtResource("4_7rqw5")
@@ -86,6 +86,14 @@ metadata/_custom_type_script = "uid://b85p1tpc35683"
 atlas = ExtResource("7_iaqss")
 region = Rect2(0, 0, 405, 1310)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_62t5l"]
+atlas = ExtResource("8_iaqss")
+region = Rect2(0, 95, 95, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhn77"]
+atlas = ExtResource("8_iaqss")
+region = Rect2(95, 95, 95, 95)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ki38m"]
 atlas = ExtResource("8_iaqss")
 region = Rect2(95, 0, 95, 95)
@@ -94,13 +102,31 @@ region = Rect2(95, 0, 95, 95)
 atlas = ExtResource("8_iaqss")
 region = Rect2(0, 0, 95, 95)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_62t5l"]
-atlas = ExtResource("8_iaqss")
-region = Rect2(0, 95, 95, 95)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nhn77"]
+load_path = "res://.godot/imported/uicons_main.png-5e6092fec5676c6a1c707f5451eb4838.ctex"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nhn77"]
-atlas = ExtResource("8_iaqss")
-region = Rect2(95, 95, 95, 95)
+[sub_resource type="AtlasTexture" id="AtlasTexture_iaqss"]
+atlas = SubResource("CompressedTexture2D_nhn77")
+region = Rect2(0, 190, 95, 95)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lt4x5"]
+load_path = "res://.godot/imported/uicons_main.png-5e6092fec5676c6a1c707f5451eb4838.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vkxu"]
+atlas = SubResource("CompressedTexture2D_lt4x5")
+region = Rect2(0, 285, 95, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x07u5"]
+atlas = SubResource("CompressedTexture2D_nhn77")
+region = Rect2(95, 190, 95, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcuxg"]
+atlas = SubResource("CompressedTexture2D_lt4x5")
+region = Rect2(95, 285, 95, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5yvt"]
+atlas = SubResource("CompressedTexture2D_nhn77")
+region = Rect2(0, 380, 95, 95)
 
 [node name="Workbench" type="Control" unique_id=1832849593]
 layout_mode = 3
@@ -155,9 +181,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -193.0
+offset_left = -144.0
 offset_top = -485.0
-offset_right = 607.0
+offset_right = 656.0
 offset_bottom = 155.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -180,42 +206,47 @@ offset_right = 691.0
 offset_bottom = -120.0
 grow_vertical = 2
 
-[node name="classicUI" type="VBoxContainer" parent="." unique_id=1264172862]
+[node name="Toolbar" type="GridContainer" parent="." unique_id=240817117]
 layout_mode = 0
-offset_left = 1718.0
-offset_top = 10.0
-offset_right = 1919.0
-offset_bottom = 204.0
+offset_left = 1696.0
+offset_top = 18.0
+offset_right = 1896.0
+offset_bottom = 658.0
+theme = ExtResource("8_62t5l")
+columns = 2
 
-[node name="clearpause" type="HBoxContainer" parent="classicUI" unique_id=1126798981]
-layout_mode = 2
-
-[node name="pause" type="TextureButton" parent="classicUI/clearpause" unique_id=1431563135]
-layout_mode = 2
-texture_normal = SubResource("AtlasTexture_ki38m")
-
-[node name="clear" type="TextureButton" parent="classicUI/clearpause" unique_id=1814055970]
-layout_mode = 2
-texture_normal = SubResource("AtlasTexture_lt4x5")
-
-[node name="undoredo" type="HBoxContainer" parent="classicUI" unique_id=506329748]
-layout_mode = 2
-
-[node name="redo" type="TextureButton" parent="classicUI/undoredo" unique_id=1464990277]
+[node name="redo" type="TextureButton" parent="Toolbar" unique_id=1464990277]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_62t5l")
 
-[node name="undo" type="TextureButton" parent="classicUI/undoredo" unique_id=1048811506]
+[node name="undo" type="TextureButton" parent="Toolbar" unique_id=1048811506]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_nhn77")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1232788189]
-visible = false
-layout_mode = 0
-offset_left = 32.0
-offset_top = 37.0
-offset_right = 349.0
-offset_bottom = 101.0
-theme = ExtResource("9_62t5l")
-text = "Current Sources"
-vertical_alignment = 1
+[node name="pause" type="TextureButton" parent="Toolbar" unique_id=1431563135]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_ki38m")
+
+[node name="clear" type="TextureButton" parent="Toolbar" unique_id=1814055970]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_lt4x5")
+
+[node name="rotate" type="TextureButton" parent="Toolbar" unique_id=1810758617]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_iaqss")
+
+[node name="move" type="TextureButton" parent="Toolbar" unique_id=1705596461]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_0vkxu")
+
+[node name="delete" type="TextureButton" parent="Toolbar" unique_id=1775546384]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_x07u5")
+
+[node name="select" type="TextureButton" parent="Toolbar" unique_id=1454286487]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_dcuxg")
+
+[node name="swap" type="TextureButton" parent="Toolbar" unique_id=401668615]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_o5yvt")
