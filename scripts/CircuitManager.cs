@@ -102,7 +102,7 @@ public partial class CircuitManager : Node2D
             && WireAt(GetGlobalMousePosition()) == null
         )
         {
-            if (mouseOverComponent != null)
+            if (mouseOverComponent != null && mouseOverComponent.placed)
             {
                 Component toMove = mouseOverComponent;
                 toMove.Reparent(GetTree().Root);
@@ -218,6 +218,10 @@ public partial class CircuitManager : Node2D
 
         foreach (Component comp in components)
         {
+            if (comp.pins.Count == 0)
+            {
+                continue;
+            }
             var island = IslandFor(IslandKey(comp.pins[0].Cell));
             island.Comps.Add(comp);
             if (comp.layout.computer.IsVSource)
@@ -311,6 +315,10 @@ public partial class CircuitManager : Node2D
         connected.Clear();
         foreach (Component comp in components)
         {
+            if (comp.pins.Count == 0)
+            {
+                continue;
+            }
             Vector2I start = NodeRoot(comp.pins[0].Cell);
             foreach (Pin p in comp.pins)
             {
@@ -394,6 +402,7 @@ public partial class CircuitManager : Node2D
         }
         c.lastCell = cell;
         c.Reparent(this, true);
+        c.placed = true;
         RecomputeDSU();
     }
 

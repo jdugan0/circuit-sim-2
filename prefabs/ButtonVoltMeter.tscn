@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cohef6x4n0elb"]
+
+[ext_resource type="Script" uid="uid://g5act3x6hxta" path="res://scripts/DragAndDropButton.cs" id="1_lng0e"]
+[ext_resource type="PackedScene" uid="uid://md71ukm0qmjy" path="res://prefabs/Component.tscn" id="2_ihg16"]
+[ext_resource type="Script" uid="uid://g3mejiki2swc" path="res://scripts/Components/VoltMeter.cs" id="3_3dq35"]
+[ext_resource type="Script" uid="uid://b85p1tpc35683" path="res://scripts/ComponentLayout.cs" id="4_sh8kw"]
+[ext_resource type="Texture2D" uid="uid://by578awh1ebh2" path="res://art/voltmeter.png" id="5_orb4f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7l7je"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gi452"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pr75i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_brd5l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cuphn"]
+
+[sub_resource type="Resource" id="Resource_giif7"]
+script = ExtResource("3_3dq35")
+metadata/_custom_type_script = "uid://g3mejiki2swc"
+
+[sub_resource type="Resource" id="Resource_lng0e"]
+script = ExtResource("4_sh8kw")
+pinPositions = Array[Vector2i]([])
+occupiedCells = Array[Vector2i]([])
+spriteOffset = Vector2(0, -80)
+sprite = ExtResource("5_orb4f")
+col = PackedVector2Array(34.5, -40, 18.5, -40, -35.2, -4, -37.9, -4, -47.5, 23.8, -47.5, 40, -15.9, 40, 44.1, 0, 47.5, 0, 47.5, -19.2, 38.5, -34.5, 38.5, -37)
+computer = SubResource("Resource_giif7")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
+[sub_resource type="Resource" id="Resource_3dq35"]
+script = ExtResource("4_sh8kw")
+pinPositions = Array[Vector2i]([])
+occupiedCells = Array[Vector2i]([])
+spriteOffset = Vector2(0, -80)
+sprite = ExtResource("5_orb4f")
+col = PackedVector2Array(34.5, -40, 18.5, -40, -35.2, -4, -37.9, -4, -47.5, 23.8, -47.5, 40, -15.9, 40, 44.1, 0, 47.5, 0, 47.5, -19.2, 38.5, -34.5, 38.5, -37)
+computer = SubResource("Resource_giif7")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
+[node name="VoltMeterButton" type="Control" unique_id=110607504]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1391344858]
+layout_mode = 0
+offset_right = 4.0
+alignment = 1
+
+[node name="DragAndDropButton" type="Button" parent="HBoxContainer" unique_id=1255133665]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7l7je")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gi452")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pr75i")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_brd5l")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cuphn")
+action_mode = 0
+script = ExtResource("1_lng0e")
+componentPrefab = ExtResource("2_ihg16")
+layout = SubResource("Resource_lng0e")
+
+[node name="DragAndDropButton2" type="Button" parent="HBoxContainer" unique_id=299676397]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7l7je")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_gi452")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pr75i")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_brd5l")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cuphn")
+action_mode = 0
+script = ExtResource("1_lng0e")
+componentPrefab = ExtResource("2_ihg16")
+layout = SubResource("Resource_3dq35")

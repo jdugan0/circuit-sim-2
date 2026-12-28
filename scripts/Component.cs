@@ -25,6 +25,7 @@ public partial class Component : Node2D
 
     public Area2D col = null;
     public Sprite2D sprite = null;
+    public bool placed = false;
 
     public override void _Ready()
     {
@@ -36,13 +37,15 @@ public partial class Component : Node2D
             pObj.Position = (Vector2)p * CircuitManager.instance.gridSize;
             pins.Add(pObj);
         }
-        if (sprite != null)
+        if (layout.sprite != null)
         {
             sprite = new Sprite2D();
             sprite.Texture = layout.sprite;
             AddChild(sprite);
+            sprite.GlobalPosition = GlobalPosition;
+            sprite.Position += layout.sprite.GetSize() / 2 + layout.spriteOffset;
         }
-        if (col != null)
+        if (layout.col != null)
         {
             Area2D col = new Area2D();
             CollisionPolygon2D polygon2D = new CollisionPolygon2D();
@@ -57,6 +60,11 @@ public partial class Component : Node2D
             {
                 CircuitManager.instance.mouseOverComponent = null;
             };
+            col.GlobalPosition = GlobalPosition;
+            if (sprite != null)
+            {
+                col.Position += layout.sprite.GetSize() / 2 + layout.spriteOffset;
+            }
         }
     }
 

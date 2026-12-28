@@ -12,6 +12,9 @@ public partial class ComponentLayout : Resource
     public Godot.Collections.Array<Vector2I> occupiedCells;
 
     [Export]
+    public Vector2 spriteOffset;
+
+    [Export]
     public Texture2D sprite = null;
 
     [Export]
@@ -22,6 +25,10 @@ public partial class ComponentLayout : Resource
 
     public Rect2 GetBounds(float gridSize)
     {
+        if (pinPositions.Count == 0)
+        {
+            return new Rect2();
+        }
         Rect2I cells = occupiedCells
             .Concat(pinPositions)
             .Select(cell => new Rect2I(cell, Vector2I.One))

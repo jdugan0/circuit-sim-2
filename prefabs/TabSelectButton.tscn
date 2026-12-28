@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dwrrwkx7g54qa" path="res://art/ui/drawerlabels.png" id="1_n33s1"]
 [ext_resource type="Script" uid="uid://btyggfpo805v7" path="res://scripts/TabConstructor.cs" id="1_w02v5"]
 [ext_resource type="PackedScene" uid="uid://68nimryfrsde" path="res://prefabs/DragAndDropButton.tscn" id="2_moj3v"]
+[ext_resource type="PackedScene" uid="uid://cohef6x4n0elb" path="res://prefabs/ButtonVoltMeter.tscn" id="4_jqxb8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vfdm3"]
 atlas = ExtResource("1_n33s1")
@@ -17,3 +18,4 @@ texture_normal = SubResource("AtlasTexture_vfdm3")
 stretch_mode = 3
 script = ExtResource("1_w02v5")
 buttonPrefab = ExtResource("2_moj3v")
+voltButtonPrefab = ExtResource("4_jqxb8")

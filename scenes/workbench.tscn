@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://b85p1tpc35683" path="res://scripts/ComponentLayout.cs" id="3_ri8fd"]
 [ext_resource type="Script" uid="uid://crungwx32pvjf" path="res://scripts/Components/VoltageSourceComponent.cs" id="4_7rqw5"]
 [ext_resource type="Script" uid="uid://bp7mly0xhdu84" path="res://scripts/Components/ResistorComponent.cs" id="5_8j27g"]
+[ext_resource type="Script" uid="uid://g3mejiki2swc" path="res://scripts/Components/VoltMeter.cs" id="6_nhn77"]
 [ext_resource type="Texture2D" uid="uid://cvf3l8oj0skkc" path="res://art/ui/filingdrawer.png" id="7_iaqss"]
 [ext_resource type="Texture2D" uid="uid://c3xjby4dxelug" path="res://art/ui/uicons_main.png" id="8_iaqss"]
-[ext_resource type="Theme" uid="uid://0jf8p2hwe7j7" path="res://art/themes/DrawerUI.tres" id="9_62t5l"]
 
 [sub_resource type="Resource" id="Resource_7rqw5"]
 script = ExtResource("4_7rqw5")
@@ -82,6 +82,17 @@ occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
 computer = SubResource("Resource_3uevq")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
+[sub_resource type="Resource" id="Resource_o5yvt"]
+script = ExtResource("6_nhn77")
+metadata/_custom_type_script = "uid://g3mejiki2swc"
+
+[sub_resource type="Resource" id="Resource_6jr5c"]
+script = ExtResource("3_ri8fd")
+pinPositions = null
+occupiedCells = null
+computer = SubResource("Resource_o5yvt")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_4gqeu"]
 atlas = ExtResource("7_iaqss")
 region = Rect2(0, 0, 405, 1310)
@@ -117,6 +128,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 texture = ExtResource("1_hjm4f")
 
 [node name="TabSelect" type="VBoxContainer" parent="." unique_id=943743537]
@@ -128,19 +140,22 @@ offset_top = 1.0
 offset_right = 374.0
 offset_bottom = 1.0
 grow_vertical = 2
+mouse_filter = 0
 
 [node name="TabSelectBattery" parent="TabSelect" unique_id=1733431018 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 39
-text = "TEST"
 components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_62t5l"), SubResource("Resource_nhn77"), SubResource("Resource_lt4x5"), SubResource("Resource_ki38m")])
 target = NodePath("../../Drawer")
 
 [node name="TabSelectResistor" parent="TabSelect" unique_id=700695401 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 39
-text = "TEST"
 components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_x07u5"), SubResource("Resource_dcuxg")])
+target = NodePath("../../Drawer")
+openOnStart = true
+
+[node name="TabSelectMeter" parent="TabSelect" unique_id=954516191 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
+layout_mode = 2
+components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_6jr5c")])
 target = NodePath("../../Drawer")
 openOnStart = true
 
@@ -150,6 +165,7 @@ offset_left = 330.0
 offset_top = -252.0
 offset_right = 735.0
 offset_bottom = 1058.0
+mouse_filter = 0
 texture = SubResource("AtlasTexture_4gqeu")
 
 [node name="ComponentWindow" type="SubViewportContainer" parent="." unique_id=678798060]
@@ -165,6 +181,7 @@ offset_right = 607.0
 offset_bottom = 155.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 
 [node name="SubViewport" type="SubViewport" parent="ComponentWindow" unique_id=1740126060]
 handle_input_locally = false
@@ -182,6 +199,7 @@ offset_left = 374.0
 offset_right = 691.0
 offset_bottom = -120.0
 grow_vertical = 2
+mouse_filter = 0
 
 [node name="classicUI" type="VBoxContainer" parent="." unique_id=1264172862]
 layout_mode = 0
@@ -189,9 +207,11 @@ offset_left = 1718.0
 offset_top = 10.0
 offset_right = 1919.0
 offset_bottom = 204.0
+mouse_filter = 0
 
 [node name="clearpause" type="HBoxContainer" parent="classicUI" unique_id=1126798981]
 layout_mode = 2
+mouse_filter = 0
 
 [node name="pause" type="TextureButton" parent="classicUI/clearpause" unique_id=1431563135]
 layout_mode = 2
@@ -203,6 +223,7 @@ texture_normal = SubResource("AtlasTexture_lt4x5")
 
 [node name="undoredo" type="HBoxContainer" parent="classicUI" unique_id=506329748]
 layout_mode = 2
+mouse_filter = 0
 
 [node name="redo" type="TextureButton" parent="classicUI/undoredo" unique_id=1464990277]
 layout_mode = 2
@@ -211,13 +232,3 @@ texture_normal = SubResource("AtlasTexture_62t5l")
 [node name="undo" type="TextureButton" parent="classicUI/undoredo" unique_id=1048811506]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_nhn77")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1232788189]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 37.0
-offset_right = 349.0
-offset_bottom = 101.0
-theme = ExtResource("9_62t5l")
-text = "Current Sources"
-vertical_alignment = 1

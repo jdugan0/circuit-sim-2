@@ -8,6 +8,9 @@ public partial class TabConstructor : TextureButton
 	PackedScene buttonPrefab;
 
 	[Export]
+	PackedScene voltButtonPrefab;
+
+	[Export]
 	Godot.Collections.Array<ComponentLayout> components = new();
 
 	[Export]
@@ -33,9 +36,17 @@ public partial class TabConstructor : TextureButton
 		}
 		foreach (ComponentLayout layout in components)
 		{
-			DragAndDropButton button = buttonPrefab.Instantiate<DragAndDropButton>();
-			button.layout = layout;
-			target.AddChild(button);
+			if (layout.computer is VoltMeter)
+			{
+				Control button = voltButtonPrefab.Instantiate<Control>();
+				target.AddChild(button);
+			}
+			else
+			{
+				DragAndDropButton button = buttonPrefab.Instantiate<DragAndDropButton>();
+				button.layout = layout;
+				target.AddChild(button);
+			}
 		}
 	}
 }
