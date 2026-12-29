@@ -185,6 +185,7 @@ mouse_filter = 0
 
 [node name="SubViewport" type="SubViewport" parent="ComponentWindow" unique_id=1740126060]
 handle_input_locally = false
+physics_object_picking = true
 size = Vector2i(800, 640)
 render_target_update_mode = 4
 

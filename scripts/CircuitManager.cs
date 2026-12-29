@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Double;
@@ -78,49 +79,35 @@ public partial class CircuitManager : Node2D
             PlaceComponent(heldComponent, delta);
             heldComponent = null;
         }
-        if (
-            MouseInView()
-            && Input.IsActionJustPressed("click")
-            && WireAt(GetGlobalMousePosition()) != null
-        )
+        if (MouseInView() && Input.IsActionJustPressed("click"))
         {
-            Wire w = WireAt(GetGlobalMousePosition());
-            if (
-                w.Start.DistanceSquaredTo(GetGlobalMousePosition())
-                < w.End.DistanceSquaredTo(GetGlobalMousePosition())
-            )
+            Vector2 mousePos = GetGlobalMousePosition();
+            Component hovered = HoveredComponent();
+            Wire hitWire = hovered == null ? WireAt(mousePos) : null;
+            if (hitWire != null)
             {
-                Vector2 temp = w.End;
-                w.End = w.Start;
-                w.Start = temp;
+                if (
+                    hitWire.Start.DistanceSquaredTo(mousePos)
+                    < hitWire.End.DistanceSquaredTo(mousePos)
+                )
+                {
+                    (hitWire.Start, hitWire.End) = (hitWire.End, hitWire.Start);
+                }
+                wires.Remove(hitWire);
+                RecomputeDSU();
+                heldWire = hitWire;
             }
-            heldWire = w;
-        }
-        if (
-            MouseInView()
-            && Input.IsActionJustPressed("click")
-            && WireAt(GetGlobalMousePosition()) == null
-        )
-        {
-            if (mouseOverComponent != null && mouseOverComponent.placed)
+            else if ((hovered ?? occupied.GetValueOrDefault(mouseCell)) is Component toMove)
             {
-                Component toMove = mouseOverComponent;
                 toMove.Reparent(GetTree().Root);
                 RemoveComponentNoFree(toMove);
                 heldComponent = toMove;
             }
-            if (!occupied.ContainsKey(mouseCell))
+            else
             {
                 heldWire = wire.Instantiate<Wire>();
                 heldWire.Start = CellToPosition(mouseCell);
                 AddChild(heldWire);
-            }
-            else
-            {
-                Component toMove = occupied[mouseCell];
-                toMove.Reparent(GetTree().Root);
-                RemoveComponentNoFree(toMove);
-                heldComponent = toMove;
             }
         }
         if (Input.IsActionPressed("click") && heldWire != null)
@@ -350,44 +337,25 @@ public partial class CircuitManager : Node2D
             return;
         }
         Vector2I cell = PositionToCell(GetGlobalMousePosition());
-        foreach (Vector2I occupiedCell in c.CellsAt(cell, c.layout.pinPositions))
+        IEnumerable<Vector2I> targetCells = c.CellsAt(cell, c.layout.pinPositions)
+            .Concat(c.CellsAt(cell, c.layout.occupiedCells));
+        foreach (Vector2I target in targetCells)
         {
-            if (!CellInView(occupiedCell))
+            if (!CellInView(target))
             {
                 c.QueueFree();
                 return;
             }
-            if (occupied.ContainsKey(occupiedCell) || pins.ContainsKey(occupiedCell))
+            if (occupied.ContainsKey(target) || pins.ContainsKey(target))
             {
-                if (c.lastCell.HasValue)
+                if (!c.lastCell.HasValue)
                 {
-                    c.GlobalPosition = CellToPosition(c.lastCell.Value);
-                    c.Reparent(this, true);
-                    RecomputeDSU();
+                    c.QueueFree();
                     return;
                 }
-                c.QueueFree();
-                return;
-            }
-        }
-        foreach (Vector2I occupiedCell in c.CellsAt(cell, c.layout.occupiedCells))
-        {
-            if (!CellInView(occupiedCell))
-            {
-                c.QueueFree();
-                return;
-            }
-            if (occupied.ContainsKey(occupiedCell) || pins.ContainsKey(occupiedCell))
-            {
-                if (c.lastCell.HasValue)
-                {
-                    c.GlobalPosition = CellToPosition(c.lastCell.Value);
-                    c.Reparent(this, true);
-                    RecomputeDSU();
-                    return;
-                }
-                c.QueueFree();
-                return;
+                cell = c.lastCell.Value;
+                c.RestoreLastRotation();
+                break;
             }
         }
         components.Add(c);
@@ -400,14 +368,28 @@ public partial class CircuitManager : Node2D
         {
             pins.Add(pin.Cell, pin);
         }
-        c.lastCell = cell;
+        c.RememberPlacement(cell);
         c.Reparent(this, true);
         c.placed = true;
         RecomputeDSU();
     }
 
+    private Component HoveredComponent() =>
+        IsInstanceValid(mouseOverComponent)
+        && mouseOverComponent.placed
+        && mouseOverComponent != heldComponent
+            ? mouseOverComponent
+            : null;
+
     public void DeleteAtMouse(double delta)
     {
+        Component hovered = HoveredComponent();
+        if (hovered != null)
+        {
+            RemoveComponent(hovered);
+            return;
+        }
+
         Vector2 mousePos = GetGlobalMousePosition();
         Vector2I cell = PositionToCell(mousePos);
 

@@ -15,10 +15,6 @@ public partial class DragAndDropButton : Button
 
         Rect2 bounds = layout.GetBounds(CircuitManager.instance.gridSize);
         CustomMinimumSize = bounds.Size;
-        if (layout.sprite != null)
-        {
-            CustomMinimumSize = layout.sprite.GetSize();
-        }
         SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
 
         Component c = componentPrefab.Instantiate<Component>();

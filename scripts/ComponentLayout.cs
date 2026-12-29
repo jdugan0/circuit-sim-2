@@ -25,6 +25,10 @@ public partial class ComponentLayout : Resource
 
     public Rect2 GetBounds(float gridSize)
     {
+        if (sprite != null)
+        {
+            return new Rect2(spriteOffset, sprite.GetSize());
+        }
         if (pinPositions.Count == 0)
         {
             return new Rect2();

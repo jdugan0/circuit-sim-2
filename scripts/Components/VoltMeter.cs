@@ -7,6 +7,9 @@ using MathNet.Numerics.LinearAlgebra.Double;
 [GlobalClass]
 public partial class VoltMeter : ComponentComputer
 {
+    [Export]
+    public bool minus = false;
+
     public override double ComputeVoltage(
         List<Pin> pins,
         DisjointSet<Vector2I> nodes,

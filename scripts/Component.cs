@@ -22,6 +22,7 @@ public partial class Component : Node2D
     public Vector2I? lastCell = null;
 
     private int rotationSteps;
+    private int lastRotationSteps;
 
     public Area2D col = null;
     public Sprite2D sprite = null;
@@ -58,7 +59,10 @@ public partial class Component : Node2D
             };
             col.MouseExited += () =>
             {
-                CircuitManager.instance.mouseOverComponent = null;
+                if (CircuitManager.instance.mouseOverComponent == this)
+                {
+                    CircuitManager.instance.mouseOverComponent = null;
+                }
             };
             col.GlobalPosition = GlobalPosition;
             if (sprite != null)
@@ -73,6 +77,14 @@ public partial class Component : Node2D
         rotationSteps = Mathf.PosMod(rotationSteps + steps, 4);
         RotationDegrees = rotationSteps * 90;
     }
+
+    public void RememberPlacement(Vector2I cell)
+    {
+        lastCell = cell;
+        lastRotationSteps = rotationSteps;
+    }
+
+    public void RestoreLastRotation() => RotateSteps(lastRotationSteps - rotationSteps);
 
     public IEnumerable<Vector2I> CellsAt(Vector2I center, Godot.Collections.Array<Vector2I> L)
     {
