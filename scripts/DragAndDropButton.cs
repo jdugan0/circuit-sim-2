@@ -30,9 +30,14 @@ public partial class DragAndDropButton : Button
         c.layout = layout;
         if (layout.computer is VoltMeter v)
         {
-            if (CircuitManager.instance.currentVoltMeter == null)
+            var incompleteMeters = CircuitManager.instance.incompleteMeters;
+            if (!incompleteMeters.Contains(CircuitManager.instance.currentVoltMeter))
             {
-                CircuitManager.instance.currentVoltMeter = new VoltMeterManager();
+                if (incompleteMeters.Count == 0)
+                {
+                    incompleteMeters.Add(new VoltMeterManager());
+                }
+                CircuitManager.instance.currentVoltMeter = incompleteMeters[0];
             }
             bool minus = v.minus;
             VoltMeterManager meter = CircuitManager.instance.currentVoltMeter;
@@ -42,6 +47,10 @@ public partial class DragAndDropButton : Button
             if (!IsInstanceValid(curr))
             {
                 curr = c;
+                if (v.minus)
+                    CircuitManager.instance.metersMinus[c] = meter;
+                else
+                    CircuitManager.instance.metersPlus[c] = meter;
             }
             else
             {
@@ -51,8 +60,7 @@ public partial class DragAndDropButton : Button
             if (IsInstanceValid(other))
             {
                 CircuitManager.instance.currentVoltMeter = null;
-                CircuitManager.instance.metersPlus[meter.plus] = meter;
-                CircuitManager.instance.metersMinus[meter.minus] = meter;
+                incompleteMeters.Remove(meter);
             }
         }
 

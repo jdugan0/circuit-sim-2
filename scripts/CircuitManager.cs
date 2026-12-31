@@ -46,6 +46,7 @@ public partial class CircuitManager : Node2D
     public VoltMeterManager currentVoltMeter = null;
     public Dictionary<Component, VoltMeterManager> metersPlus = new();
     public Dictionary<Component, VoltMeterManager> metersMinus = new();
+    public List<VoltMeterManager> incompleteMeters = new();
 
     private bool MouseInView() => GetViewportRect().HasPoint(GetViewport().GetMousePosition());
 
@@ -57,12 +58,29 @@ public partial class CircuitManager : Node2D
         instance = this;
     }
 
+    private void RemoveVoltMeterLead(Component c)
+    {
+        if (metersPlus.Remove(c, out VoltMeterManager meter))
+            meter.plus = null;
+        else if (metersMinus.Remove(c, out meter))
+            meter.minus = null;
+        else
+            return;
+
+        currentVoltMeter = meter;
+        if (meter.plus == null && meter.minus == null)
+            incompleteMeters.Remove(meter);
+        else
+            incompleteMeters.Add(meter);
+    }
+
     public void HandleMeters()
     {
         foreach (VoltMeterManager meter in metersPlus.Values)
         {
             if (
-                !nodeVoltages.ContainsKey(nodes.Find(PositionToCell(meter.plus.GlobalPosition)))
+                incompleteMeters.Contains(meter)
+                || !nodeVoltages.ContainsKey(nodes.Find(PositionToCell(meter.plus.GlobalPosition)))
                 || !nodeVoltages.ContainsKey(nodes.Find(PositionToCell(meter.minus.GlobalPosition)))
             )
             {
@@ -125,6 +143,10 @@ public partial class CircuitManager : Node2D
                 toMove.Reparent(GetTree().Root);
                 RemoveComponentNoFree(toMove);
                 heldComponent = toMove;
+                currentVoltMeter =
+                    metersPlus.GetValueOrDefault(toMove)
+                    ?? metersMinus.GetValueOrDefault(toMove)
+                    ?? currentVoltMeter;
             }
             else
             {
@@ -356,6 +378,7 @@ public partial class CircuitManager : Node2D
     {
         if (!MouseInView())
         {
+            RemoveVoltMeterLead(c);
             c.QueueFree();
             return;
         }
@@ -458,6 +481,7 @@ public partial class CircuitManager : Node2D
     public void RemoveComponent(Component c)
     {
         RemoveComponentNoFree(c);
+        RemoveVoltMeterLead(c);
         c.QueueFree();
     }
 
