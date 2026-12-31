@@ -16,8 +16,7 @@ public partial class VoltMeter : ComponentComputer
         Dictionary<Vector2I, double> nodeVoltages
     )
     {
-        var v1 = nodeVoltages[nodes.Find(pins[0].Cell)];
-        return v1;
+        return 0;
     }
 
     public override double ComputeCurrent(

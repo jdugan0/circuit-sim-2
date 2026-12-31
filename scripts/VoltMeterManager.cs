@@ -1,9 +1,9 @@
 using System;
 using Godot;
 
-public partial class VoltMeterManager : Node
+public class VoltMeterManager
 {
-    public VoltMeter plus;
-    public VoltMeter minus;
+    public Component plus;
+    public Component minus;
 	
 }

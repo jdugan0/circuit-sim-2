@@ -43,6 +43,10 @@ public partial class CircuitManager : Node2D
 
     public Component mouseOverComponent = null;
 
+    public VoltMeterManager currentVoltMeter = null;
+    public Dictionary<Component, VoltMeterManager> metersPlus = new();
+    public Dictionary<Component, VoltMeterManager> metersMinus = new();
+
     private bool MouseInView() => GetViewportRect().HasPoint(GetViewport().GetMousePosition());
 
     private bool CellInView(Vector2I cell) =>
@@ -53,8 +57,27 @@ public partial class CircuitManager : Node2D
         instance = this;
     }
 
+    public void HandleMeters()
+    {
+        foreach (VoltMeterManager meter in metersPlus.Values)
+        {
+            if (
+                !nodeVoltages.ContainsKey(nodes.Find(PositionToCell(meter.plus.GlobalPosition)))
+                || !nodeVoltages.ContainsKey(nodes.Find(PositionToCell(meter.minus.GlobalPosition)))
+            )
+            {
+                continue;
+            }
+            double v =
+                nodeVoltages[nodes.Find(PositionToCell(meter.plus.GlobalPosition))]
+                - nodeVoltages[nodes.Find(PositionToCell(meter.minus.GlobalPosition))];
+            GD.Print($"Voltage: {v}");
+        }
+    }
+
     public override void _Process(double delta)
     {
+        HandleMeters();
         Vector2I mouseCell = PositionToCell(GetGlobalMousePosition());
         QueueRedraw();
         if (Input.IsActionJustPressed("delete"))
