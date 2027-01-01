@@ -91,6 +91,13 @@ public partial class CircuitManager : Node2D
                 - nodeVoltages[nodes.Find(PositionToCell(meter.minus.GlobalPosition))];
             GD.Print($"Voltage: {v}");
         }
+        foreach (Component component in components)
+        {
+            if (component.layout.computer is Ammeter)
+            {
+                GD.Print($"Current: {component.I}");
+            }
+        }
     }
 
     public override void _Process(double delta)

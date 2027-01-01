@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bp7mly0xhdu84" path="res://scripts/Components/ResistorComponent.cs" id="5_8j27g"]
 [ext_resource type="Script" uid="uid://g3mejiki2swc" path="res://scripts/Components/VoltMeter.cs" id="6_nhn77"]
 [ext_resource type="Texture2D" uid="uid://cvf3l8oj0skkc" path="res://art/ui/filingdrawer.png" id="7_iaqss"]
+[ext_resource type="Script" uid="uid://nsir1ur7r7fp" path="res://scripts/Components/Ammeter.cs" id="7_nhn77"]
 [ext_resource type="Texture2D" uid="uid://c3xjby4dxelug" path="res://art/ui/uicons_main.png" id="8_iaqss"]
 
 [sub_resource type="Resource" id="Resource_7rqw5"]
@@ -93,6 +94,17 @@ occupiedCells = null
 computer = SubResource("Resource_o5yvt")
 metadata/_custom_type_script = "uid://b85p1tpc35683"
 
+[sub_resource type="Resource" id="Resource_a5uyu"]
+script = ExtResource("7_nhn77")
+metadata/_custom_type_script = "uid://nsir1ur7r7fp"
+
+[sub_resource type="Resource" id="Resource_iqlv7"]
+script = ExtResource("3_ri8fd")
+pinPositions = Array[Vector2i]([Vector2i(-1, 0), Vector2i(1, 0)])
+occupiedCells = Array[Vector2i]([Vector2i(0, 0)])
+computer = SubResource("Resource_a5uyu")
+metadata/_custom_type_script = "uid://b85p1tpc35683"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_4gqeu"]
 atlas = ExtResource("7_iaqss")
 region = Rect2(0, 0, 405, 1310)
@@ -155,9 +167,8 @@ openOnStart = true
 
 [node name="TabSelectMeter" parent="TabSelect" unique_id=954516191 node_paths=PackedStringArray("target") instance=ExtResource("2_5602k")]
 layout_mode = 2
-components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_6jr5c")])
+components = Array[ExtResource("3_ri8fd")]([SubResource("Resource_6jr5c"), SubResource("Resource_iqlv7")])
 target = NodePath("../../Drawer")
-openOnStart = true
 
 [node name="ComponentDrawer" type="TextureRect" parent="." unique_id=1923793623]
 layout_mode = 0
