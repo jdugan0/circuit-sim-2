@@ -39,6 +39,7 @@ public partial class VoltageSourceComponent : ComponentComputer
             A[neg, row] -= 1;
             A[row, neg] -= 1;
         }
+        A[row, row] -= 1e-4;
         b[row] = V;
     }
 
@@ -48,7 +49,9 @@ public partial class VoltageSourceComponent : ComponentComputer
         Dictionary<Vector2I, double> nodeVoltages
     )
     {
-        return V;
+        var pos = nodeVoltages[nodes.Find(pins[0].Cell)];
+        var neg = nodeVoltages[nodes.Find(pins[1].Cell)];
+        return pos - neg;
     }
 
     public override double ComputeCurrent(
