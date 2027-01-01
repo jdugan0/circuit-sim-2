@@ -97,6 +97,10 @@ public partial class CircuitManager : Node2D
             {
                 GD.Print($"Current: {component.I}");
             }
+            else if (component.layout.computer is Ohmmeter ohmmeter)
+            {
+                GD.Print($"Resistance: {ohmmeter.Resistance(component)}");
+            }
         }
     }
 
